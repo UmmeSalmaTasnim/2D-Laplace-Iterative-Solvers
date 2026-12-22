@@ -31,7 +31,7 @@ The interior grid points are initially assigned zero values.
 
 ## 2. Numerical Method: Finite Difference Discretization
 
-The computational domain is discretized using a uniform \(101\times101\) grid, with grid spacing
+The computational domain is discretized using a uniform $101 \times 101$ grid, with grid spacing
 
 $$
 h=\frac{1}{101-1}=0.01
@@ -72,11 +72,11 @@ u_{i,j}^{\,\mathrm{new}}
 +\omega\,u_{i,j}^{\,\mathrm{GS}}
 $$
 
-A relaxation factor of \(\omega=1.5\) is used in this study.
+A relaxation factor of $\omega = 1.5$ is used in this study.
 
 ## 4. Convergence Criterion
 
-The iterations are continued until the sum of the absolute changes between successive iterations at all interior grid points becomes less than or equal to \(10^{-6}\):
+The iterations are continued until the sum of the absolute changes between successive iterations at all interior grid points becomes less than or equal to $10^{-6}$:
 
 $$
 E^{(k)}
@@ -94,11 +94,11 @@ This quantity measures the change between successive iterates and is used as the
 To assess the numerical solutions, an analytical reference solution is obtained using a Fourier sine series:
 
 $$
-u(x,y)
-=\frac{4}{\pi}
-\sum_{\substack{n=1\\n\ \mathrm{odd}}}^{101}
-\frac{\sin(n\pi x)\,\sinh(n\pi y)}
-{n\,\sinh(n\pi)}
+u(x,y)=\frac{4}{\pi}
+\sum_{\substack{n=1,\\ n\text{ odd}}}^{101}
+\frac{1}{n}
+\sin(n\pi x)
+\frac{\sinh(n\pi y)}{\sinh(n\pi)}
 $$
 
 The series is truncated at the 101st odd term and used as an approximation to the analytical solution.

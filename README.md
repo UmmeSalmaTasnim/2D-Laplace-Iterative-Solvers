@@ -10,16 +10,19 @@ The main objective is to understand how different iterative schemes solve the sa
 
 The two-dimensional Laplace equation is given by
 
-\[
-\frac{\partial^2 u}{\partial x^2}+
-\frac{\partial^2 u}{\partial y^2}=0
-\]
+$$
+\boxed{\frac{\partial^2 u}{\partial x^2}
++ \frac{\partial^2 u}{\partial y^2}
+= 0}
+$$
 
 in a unit square domain:
 
-\[
-0\leq x\leq 1,\qquad 0\leq y\leq 1.
-\]
+$$
+0 \leq x \leq 1,
+\qquad
+0 \leq y \leq 1
+$$
 
 The boundary conditions are:
 
@@ -34,19 +37,20 @@ The interior grid points are initially assigned zero values.
 
 The computational domain is discretized using a uniform \(101\times101\) grid, with grid spacing
 
-\[
-h=\frac{1}{101-1}=0.01.
-\]
+$$
+h=\frac{1}{101-1}=0.01
+$$
 
 Using the central finite difference approximation, the Laplace equation is transformed into the five-point stencil:
 
-\[
-u_{i,j}=\frac{1}{4}
+$$
+u_{i,j}
+=\frac{1}{4}
 \left(
 u_{i+1,j}+u_{i-1,j}
 +u_{i,j+1}+u_{i,j-1}
-\right).
-\]
+\right)
+$$
 
 This relation is applied repeatedly to update the interior grid values until the prescribed convergence criterion is satisfied.
 
@@ -66,10 +70,11 @@ The solution grid is updated in place. Newly calculated values are immediately u
 
 SOR improves upon the Gauss–Seidel update by introducing a relaxation parameter:
 
-\[
-u_{i,j}^{new}=(1-\omega)u_{i,j}^{old}
-+\omega u_{i,j}^{GS}.
-\]
+$$
+u_{i,j}^{\,\mathrm{new}}
+=(1-\omega)\,u_{i,j}^{\,\mathrm{old}}
++\omega\,u_{i,j}^{\,\mathrm{GS}}
+$$
 
 A relaxation factor of \(\omega=1.5\) is used in this study.
 
@@ -77,12 +82,14 @@ A relaxation factor of \(\omega=1.5\) is used in this study.
 
 The iterations are continued until the sum of the absolute changes between successive iterations at all interior grid points becomes less than or equal to \(10^{-6}\):
 
-\[
-E^{(k)}=
-\sum_{i=2}^{N-1}\sum_{j=2}^{N-1}
-\left|u_{i,j}^{(k+1)}-u_{i,j}^{(k)}\right|
-\leq 10^{-6}.
-\]
+$$
+E^{(k)}
+=\sum_{i=2}^{N-1}\sum_{j=2}^{N-1}
+\left|
+u_{i,j}^{(k+1)}-u_{i,j}^{(k)}
+\right|
+\leq 10^{-6}
+$$
 
 This quantity measures the change between successive iterates and is used as the stopping criterion.
 
@@ -90,13 +97,13 @@ This quantity measures the change between successive iterates and is used as the
 
 To assess the numerical solutions, an analytical reference solution is obtained using a Fourier sine series:
 
-\[
-u(x,y)=\frac{4}{\pi}
-\sum_{\substack{n=1\\n\text{ odd}}}^{101}
-\frac{1}{n}
-\sin(n\pi x)
-\frac{\sinh(n\pi y)}{\sinh(n\pi)}.
-\]
+$$
+u(x,y)
+=\frac{4}{\pi}
+\sum_{\substack{n=1\\n\ \mathrm{odd}}}^{101}
+\frac{\sin(n\pi x)\,\sinh(n\pi y)}
+{n\,\sinh(n\pi)}
+$$
 
 The series is truncated at the 101st odd term and used as an approximation to the analytical solution.
 
@@ -127,7 +134,29 @@ These results demonstrate the faster convergence of SOR in terms of iteration co
 
 The project includes contour plots of the numerical solutions, error distributions, convergence histories, and comparisons with the analytical reference solution.
 
-The figures are available in the `Results/Figures/` directory, with corresponding PDF outputs in `Results/PDF/`.
+### Numerical Solutions
+
+| Jacobi | Gauss–Seidel | SOR |
+|---|---|---|
+| ![Jacobi numerical solution](Laplace_2D_Jacobi_Solution.png) | ![Gauss-Seidel numerical solution](Laplace_2D_Gauss_Seidel_Solution.png) | ![SOR numerical solution](Laplace_2D_SOR_Solution.png) |
+
+### Exact Solution and Numerical Comparison
+
+| Exact solution | Numerical vs. exact |
+|---|---|
+| ![Exact solution](Laplace_2D_Exact_Solution.png) | ![Numerical versus exact solution](Laplace_2D_Numerical_vs_Exact.png) |
+
+### Error Distributions
+
+| Jacobi error | Gauss–Seidel error | SOR error |
+|---|---|---|
+| ![Jacobi error distribution](Laplace_2D_Jacobi_Error.png) | ![Gauss-Seidel error distribution](Laplace_2D_Gauss_Seidel_Error.png) | ![SOR error distribution](Laplace_2D_SOR_Error.png) |
+
+### Convergence Comparison
+
+![Convergence comparison](Laplace_2D_Convergence_Comparison.png)
+
+The corresponding PDF reports are stored alongside the source files in this repository.
 
 ## 8. Tools and Implementation
 
@@ -154,11 +183,8 @@ Through this project, I explored:
 2D-Laplace-Iterative-Solvers/
 │
 ├── README.md
-├── Code/
-│   └── Laplace_2D.m
-│
-└── Results/
-    ├── Figures/
-    └── PDF/
+├── diffusion_2D_comparison.m
+├── *.png
+└── *.pdf
 ```
 

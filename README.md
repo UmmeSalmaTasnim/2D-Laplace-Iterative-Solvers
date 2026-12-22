@@ -11,25 +11,21 @@ The main objective is to understand how different iterative schemes solve the sa
 The two-dimensional Laplace equation is given by
 
 $$
-\boxed{\frac{\partial^2 u}{\partial x^2}
-+ \frac{\partial^2 u}{\partial y^2}
-= 0}
+\frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} = 0
 $$
 
 in a unit square domain:
 
 $$
-0 \leq x \leq 1,
-\qquad
-0 \leq y \leq 1
+0 \leq x \leq 1, \qquad 0 \leq y \leq 1
 $$
 
 The boundary conditions are:
 
-- Top boundary: \(u(x,1)=1\), except at the two top corners.
-- Bottom boundary: \(u(x,0)=0\).
-- Left boundary: \(u(0,y)=0\).
-- Right boundary: \(u(1,y)=0\).
+- **Top boundary:** \(u(x,1)=1\), except at the two top corners.
+- **Bottom boundary:** \(u(x,0)=0\).
+- **Left boundary:** \(u(0,y)=0\).
+- **Right boundary:** \(u(1,y)=0\).
 
 The interior grid points are initially assigned zero values.
 
@@ -116,7 +112,7 @@ The following table summarizes the numerical results.
 | Performance Measure | Jacobi | Gauss–Seidel | SOR |
 |---|---:|---:|---:|
 | Number of iterations | 27,567 | 14,511 | 5,216 |
-| Final iteration-change measure | \(9.996\times10^{-7}\) | \(9.994\times10^{-7}\) | \(9.999\times10^{-7}\) |
+| Final iteration-change measure | 9.996 &times; 10<sup>&minus;7</sup> | 9.994 &times; 10<sup>&minus;7</sup> | 9.999 &times; 10<sup>&minus;7</sup> |
 | Maximum absolute error | 0.007119 | 0.007119 | 0.007119 |
 | Center value | 0.24999950 | 0.24999975 | 0.24999992 |
 
@@ -177,14 +173,5 @@ Through this project, I explored:
 - Numerical solution validation using an analytical reference.
 - Error analysis and convergence comparison of numerical methods.
 
-## Repository Structure
 
-```text
-2D-Laplace-Iterative-Solvers/
-│
-├── README.md
-├── diffusion_2D_comparison.m
-├── *.png
-└── *.pdf
-```
 

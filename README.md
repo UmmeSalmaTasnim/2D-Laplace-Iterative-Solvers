@@ -105,16 +105,14 @@ The series is truncated at the 101st odd term and used as an approximation to th
 
 The numerical solutions are compared with this reference through maximum absolute error calculations and centerline solution profiles.
 
-## 6. Results and Performance Comparison
-
 The following table summarizes the numerical results.
 
-| Performance Measure | Jacobi | Gauss–Seidel | SOR |
-|---|---:|---:|---:|
-| Number of iterations | 27,567 | 14,511 | 5,216 |
-| Final iteration-change measure | 9.996 &times; 10<sup>&minus;7</sup> | 9.994 &times; 10<sup>&minus;7</sup> | 9.999 &times; 10<sup>&minus;7</sup> |
-| Maximum absolute error | 0.007119 | 0.007119 | 0.007119 |
-| Center value | 0.24999950 | 0.24999975 | 0.24999992 |
+| Performance Measure | Jacobi | Gauss–Seidel | SOR | Exact Solution |
+|---|---:|---:|---:|---:|
+| Number of iterations | 27,567 | 14,511 | 5,216 | — |
+| Final iteration-change measure | 9.996 &times; 10<sup>&minus;7</sup> | 9.994 &times; 10<sup>&minus;7</sup> | 9.999 &times; 10<sup>&minus;7</sup> | — |
+| Maximum absolute error | 0.007119 | 0.007119 | 0.007119 | — |
+| Center value | 0.24999950 | 0.24999975 | 0.24999992 | 0.25000000 |
 
 ### Key Observations
 
